@@ -1,0 +1,107 @@
+name: 术语提议（新拟译名）
+description: 为新概念提出新译名，或以描述性名称替换现有的生硬译名
+title: "[提议] "
+labels: ["stage/proposed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提议。填写前请确认：
+        - 中文内容由你本人撰写，未使用 AI 翻译（治理规则 §十三）；
+        - 不点名具体作者、公司或产品（§四.3）；
+        - 至少提供 2 个可核验的出处（§四.1）。
+        - 若是对已有权威译名的修订，请改用「既有译名修订」模板；仅收集已有权威译名、不做修订的，请直接向 `collected/` 提 PR。
+
+  - type: input
+    id: term_en
+    attributes:
+      label: 英文原词
+      description: 需要处理的原始术语
+      placeholder: 例如 bode plot
+    validations:
+      required: true
+
+  - type: input
+    id: term_current
+    attributes:
+      label: 现有译法 / 写法
+      description: 目前常见的说法，多个用「/」分隔
+      placeholder: 例如 bode 图 / 伯德图 / 频响图
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 出现场景
+      description: 在哪些地方见到这种写法，造成什么问题
+      placeholder: 例如：教材、API 文档、UI 文案、课程讲义
+    validations:
+      required: true
+
+  - type: dropdown
+    id: problem_type
+    attributes:
+      label: 问题类型
+      description: 对应治理规则 §四.2 的封闭枚举
+      options:
+        - 纯音译
+        - 无解释英文
+        - 人名滥用
+        - 多译并存
+        - 缩略语未展开
+        - 机翻腔
+        - 构词不可扩展
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: candidates
+    attributes:
+      label: 建议候选译名
+      description: 一个或多个候选，可附简要说明；也可留空，交由讨论提出
+      placeholder: 例如：频响图（不依赖人名，可与「幅频」「相频」构词）
+    validations:
+      required: false
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: 推荐理据
+      description: 至少一条。可涉及准确性、可构词、可读性、一致性、迁移成本
+      placeholder: 例如：不依赖人名；可与「幅频特性」「相频特性」形成术语系统
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考出处与用例
+      description: 至少 2 个真实、可访问的链接或文献；引用到公开文档即可，不指向具体责任人
+      placeholder: |
+        1. 《……》第 X 章，链接
+        2. 某公开文档，链接
+    validations:
+      required: true
+
+  - type: input
+    id: proposer
+    attributes:
+      label: 提案人署名
+      description: 必须具名，不接受匿名或机器人账号（治理规则 §十三）
+      placeholder: 例如：张三（GitHub @zhangsan）
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: 声明
+      options:
+        - label: 本提议的中文内容由我人工撰写，未使用 AI 翻译或改写
+          required: true
+        - label: 我已检索既有译法，并尽量完整列出
+          required: true
+        - label: 我理解登记只评术语、不评人，不会点名具体作者、公司或产品
+          required: true

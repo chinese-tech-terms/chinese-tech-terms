@@ -1,0 +1,103 @@
+name: 既有译名修订
+description: 对已有译名提出修订，必须提供权威出处
+title: "[修订] "
+labels: ["stage/proposed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本模板用于**修订已有译名**（含人名译名、音译、通行但不理想的说法）。
+
+        填写前请确认：
+        - 你已经查到该词的权威出处，并能给出可核验的链接或文献；
+        - 中文内容由你本人撰写，未使用 AI 翻译（治理规则 §十三）；
+        - 只评术语，不点名具体作者、公司或产品（§四.3）。
+
+        如果只是收集已有权威译名、不做修订，请直接向 `collected/` 提 PR，不必开议题。
+
+  - type: input
+    id: term_en
+    attributes:
+      label: 英文原词
+      placeholder: 例如 bode plot
+    validations:
+      required: true
+
+  - type: input
+    id: term_current
+    attributes:
+      label: 当前译名 / 写法
+      description: 需要被修订的那个说法
+      placeholder: 例如 伯德图
+    validations:
+      required: true
+
+  - type: textarea
+    id: authority
+    attributes:
+      label: 权威出处
+      description: 国家标准、全国科技名词委审定名、权威辞书或统编教材；请给出条目名称与可访问链接
+      placeholder: |
+        1. 标准 / 辞书名称，条目，链接
+        2. 教材名称，版次，页码
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议修订为
+      description: 你建议采用的译名，可给一个或多个候选
+      placeholder: 例如 频响图
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: 修订理由
+      description: 至少说明一条：准确性、可构词、可读性、一致性、迁移成本
+      placeholder: 例如：不使用人名，且“对频率的响应”可望文知义
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 出现场景与误用情况
+      description: 在哪些行业或文档里仍在使用旧译名
+      placeholder: 例如：控制类教材、MATLAB 文档、课程讲义
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考出处
+      description: 至少 2 个可核验来源；引用公开文档即可，不指向具体责任人
+      placeholder: |
+        1. 链接
+        2. 链接
+    validations:
+      required: true
+
+  - type: input
+    id: proposer
+    attributes:
+      label: 提案人署名
+      description: 必须具名，不接受匿名或机器人账号（治理规则 §十三）
+      placeholder: 例如：张三（GitHub @zhangsan）
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: 声明
+      options:
+        - label: 我已核对权威出处，链接或文献真实可查
+          required: true
+        - label: 本提议的中文内容由我人工撰写，未使用 AI 翻译或改写
+          required: true
+        - label: 我理解修订只针对术语与流程，不针对个人
+          required: true
